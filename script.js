@@ -120,17 +120,6 @@
         copyEmailBtn.addEventListener('click', () => copyEmail(copyEmailBtn));
     }
 
-    // ========== Inspect Mode ==========
-    const inspectToggle = document.getElementById('inspectToggle');
-    const inspectToggleMobile = document.getElementById('inspectToggleMobile');
-    function toggleInspect() {
-        const active = document.body.classList.toggle('inspect-mode');
-        if (inspectToggle) inspectToggle.setAttribute('aria-pressed', String(active));
-        setMenuOpen(false);
-    }
-    if (inspectToggle) inspectToggle.addEventListener('click', toggleInspect);
-    if (inspectToggleMobile) inspectToggleMobile.addEventListener('click', toggleInspect);
-
     // ========== Project Quick-View Modal ==========
     const modal = document.getElementById('projectModal');
     const modalClose = document.getElementById('modalClose');
@@ -192,7 +181,6 @@
         { label: 'Open Scientific Calculator', hint: 'Live Demo', run: () => window.open('https://riellllllll.github.io/Calculator/', '_blank', 'noopener') },
         { label: 'Copy Email Address', hint: EMAIL, run: () => copyEmail(copyEmailBtn) },
         { label: 'Download CV', hint: 'cv.jpg', run: () => { const a = document.createElement('a'); a.href = 'cv.jpg'; a.download = ''; a.click(); } },
-        { label: 'Toggle Inspect Mode', hint: 'Grid Overlay', run: toggleInspect },
         { label: 'Open Ask Gabriel Assistant', hint: 'Helper', run: () => setAssistantOpen(true) }
     ];
 
@@ -262,15 +250,12 @@
     const assistantToggle = document.getElementById('assistantToggle');
     const assistantDrawer = document.getElementById('assistantDrawer');
     const assistantClose = document.getElementById('assistantClose');
-    const assistantForm = document.getElementById('assistantForm');
-    const assistantInput = document.getElementById('assistantInput');
     const assistantMessages = document.getElementById('assistantMessages');
 
     function setAssistantOpen(open) {
         if (!assistantDrawer || !assistantToggle) return;
         assistantDrawer.hidden = !open;
         assistantToggle.setAttribute('aria-expanded', String(open));
-        if (open && assistantInput) assistantInput.focus();
     }
 
     // shortcut: local rule-based replies for static GitHub Pages; swap with fetch() to an API proxy when ready.
@@ -314,13 +299,6 @@
         assistantToggle.addEventListener('click', () => setAssistantOpen(assistantDrawer.hidden));
     }
     if (assistantClose) assistantClose.addEventListener('click', () => setAssistantOpen(false));
-    if (assistantForm) {
-        assistantForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            handleAssistantQuery(assistantInput.value);
-            assistantInput.value = '';
-        });
-    }
     document.querySelectorAll('.assistant-chips .chip').forEach((chip) => {
         chip.addEventListener('click', () => handleAssistantQuery(chip.dataset.q || chip.textContent));
     });

@@ -28,7 +28,6 @@
                     <span>Search</span>
                     <kbd>Ctrl K</kbd>
                 </button>
-                <button type="button" class="nav-chip" id="inspectToggle" aria-pressed="false" aria-label="Toggle inspect mode">Inspect</button>
                 <a href="#contact" class="btn btn-primary btn-sm magnetic">Get in Touch</a>
             </nav>
 
@@ -58,7 +57,6 @@
                 <a href="#projects" class="mobile-link">Projects</a>
                 <a href="#about" class="mobile-link">About</a>
                 <a href="#contact" class="mobile-link">Contact</a>
-                <button type="button" class="mobile-link mobile-action" id="inspectToggleMobile">Toggle Inspect Mode</button>
                 <button type="button" class="mobile-link mobile-action" id="cmdTriggerMobile">Open Command Palette</button>
                 <a href="#contact" class="btn btn-primary">Get in Touch</a>
             </div>
@@ -280,7 +278,7 @@
                 </div>
 
                 <div class="contact-bento">
-                    <div class="bento-tile contact-card spotlight-card" data-label="contact-form">
+                    <div class="bento-tile contact-card spotlight-card">
                         <span class="contact-label">Message</span>
                         <h3>Send a quick inquiry</h3>
                         <form class="contact-form" id="contactForm" data-endpoint="" novalidate>
@@ -306,7 +304,7 @@
                     </div>
 
                     <div class="contact-stack">
-                        <div class="bento-tile contact-card spotlight-card" data-label="email-card">
+                        <div class="bento-tile contact-card spotlight-card">
                             <span class="contact-label">Email</span>
                             <h3>eddgabrielebadilla@gmail.com</h3>
                             <div class="contact-actions">
@@ -315,7 +313,7 @@
                             </div>
                         </div>
 
-                        <a href="https://github.com/riellllllll" target="_blank" rel="noopener noreferrer" class="bento-tile contact-card contact-link-card spotlight-card" data-label="github-card">
+                        <a href="https://github.com/riellllllll" target="_blank" rel="noopener noreferrer" class="bento-tile contact-card contact-link-card spotlight-card">
                             <span class="contact-label">Code</span>
                             <h3>github.com/riellllllll</h3>
                             <p>Browse live demos and repositories &rarr;</p>
@@ -368,23 +366,20 @@
         <div class="assistant-head">
             <div>
                 <strong>Ask Gabriel</strong>
-                <small>Portfolio helper &middot; Instant answers</small>
+                <small>Quick FAQ &middot; Pick a topic</small>
             </div>
             <button type="button" class="assistant-close" id="assistantClose" aria-label="Close assistant">&times;</button>
         </div>
         <div class="assistant-messages" id="assistantMessages">
-            <div class="msg msg-bot">Hi! Ask me about Edd Gabriel's skills, projects, availability, or how to get in touch.</div>
+            <div class="msg msg-bot">Hi! Choose a topic below for instant info about Edd Gabriel.</div>
         </div>
         <div class="assistant-chips">
             <button type="button" class="chip" data-q="What are your skills?">Skills</button>
             <button type="button" class="chip" data-q="Show me your projects">Projects</button>
             <button type="button" class="chip" data-q="Are you available?">Availability</button>
+            <button type="button" class="chip" data-q="Where can I get your CV?">CV</button>
             <button type="button" class="chip" data-q="How can I contact you?">Contact</button>
         </div>
-        <form class="assistant-form" id="assistantForm">
-            <input type="text" id="assistantInput" placeholder="Ask a question..." autocomplete="off">
-            <button type="submit" class="btn btn-primary btn-sm">Send</button>
-        </form>
     </aside>
 
     <footer class="site-footer">
