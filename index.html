@@ -24,6 +24,11 @@
                 <a href="#services">Services</a>
                 <a href="#projects">Projects</a>
                 <a href="#about">About</a>
+                <button type="button" class="nav-chip" id="cmdTrigger" aria-label="Open command palette">
+                    <span>Search</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+                <button type="button" class="nav-chip" id="inspectToggle" aria-pressed="false" aria-label="Toggle inspect mode">Inspect</button>
                 <a href="#contact" class="btn btn-primary btn-sm magnetic">Get in Touch</a>
             </nav>
 
@@ -53,9 +58,12 @@
                 <a href="#projects" class="mobile-link">Projects</a>
                 <a href="#about" class="mobile-link">About</a>
                 <a href="#contact" class="mobile-link">Contact</a>
+                <button type="button" class="mobile-link mobile-action" id="inspectToggleMobile">Toggle Inspect Mode</button>
+                <button type="button" class="mobile-link mobile-action" id="cmdTriggerMobile">Open Command Palette</button>
                 <a href="#contact" class="btn btn-primary">Get in Touch</a>
             </div>
         </nav>
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     </header>
 
     <main id="top">
@@ -272,21 +280,47 @@
                 </div>
 
                 <div class="contact-bento">
-                    <div class="bento-tile contact-card spotlight-card">
-                        <span class="contact-label">Email</span>
-                        <h3>eddgabriel.badilla@cvsu.edu.ph</h3>
-                        <p>Send a project inquiry or quick hello.</p>
-                        <div class="contact-actions">
-                            <a href="mailto:eddgabriel.badilla@cvsu.edu.ph" class="btn btn-primary btn-sm magnetic">Send Email</a>
-                            <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn" data-email="eddgabriel.badilla@cvsu.edu.ph">Copy Email</button>
-                        </div>
+                    <div class="bento-tile contact-card spotlight-card" data-label="contact-form">
+                        <span class="contact-label">Message</span>
+                        <h3>Send a quick inquiry</h3>
+                        <form class="contact-form" id="contactForm" data-endpoint="" novalidate>
+                            <div class="form-row">
+                                <label>
+                                    <span>Name</span>
+                                    <input type="text" name="name" placeholder="Your name" required>
+                                </label>
+                                <label>
+                                    <span>Email</span>
+                                    <input type="email" name="email" placeholder="you@example.com" required>
+                                </label>
+                            </div>
+                            <label>
+                                <span>Message</span>
+                                <textarea name="message" rows="3" placeholder="Tell me about your project..." required></textarea>
+                            </label>
+                            <div class="form-footer">
+                                <button type="submit" class="btn btn-primary btn-sm magnetic" id="formSubmitBtn">Send Message</button>
+                                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                            </div>
+                        </form>
                     </div>
 
-                    <a href="https://github.com/riellllllll" target="_blank" rel="noopener noreferrer" class="bento-tile contact-card contact-link-card spotlight-card">
-                        <span class="contact-label">Code</span>
-                        <h3>github.com/riellllllll</h3>
-                        <p>Browse live demos and repositories &rarr;</p>
-                    </a>
+                    <div class="contact-stack">
+                        <div class="bento-tile contact-card spotlight-card" data-label="email-card">
+                            <span class="contact-label">Email</span>
+                            <h3>eddgabrielebadilla@gmail.com</h3>
+                            <div class="contact-actions">
+                                <a href="mailto:eddgabrielebadilla@gmail.com" class="btn btn-secondary btn-sm magnetic">Open Mail App</a>
+                                <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn" data-email="eddgabrielebadilla@gmail.com">Copy Email</button>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/riellllllll" target="_blank" rel="noopener noreferrer" class="bento-tile contact-card contact-link-card spotlight-card" data-label="github-card">
+                            <span class="contact-label">Code</span>
+                            <h3>github.com/riellllllll</h3>
+                            <p>Browse live demos and repositories &rarr;</p>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -316,11 +350,48 @@
         </div>
     </div>
 
+    <!-- Command Palette (Ctrl+K) -->
+    <div class="modal-backdrop cmd-backdrop" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+        <div class="cmd-panel">
+            <input type="text" class="cmd-input" id="cmdInput" placeholder="Jump to section, project, or action..." autocomplete="off">
+            <div class="cmd-list" id="cmdList" role="listbox"></div>
+        </div>
+    </div>
+
+    <!-- Ask Gabriel Assistant -->
+    <button type="button" class="assistant-fab magnetic" id="assistantToggle" aria-expanded="false" aria-controls="assistantDrawer">
+        <span class="assistant-dot" aria-hidden="true"></span>
+        Ask Gabriel
+    </button>
+
+    <aside class="assistant-drawer" id="assistantDrawer" aria-label="Ask Gabriel assistant" hidden>
+        <div class="assistant-head">
+            <div>
+                <strong>Ask Gabriel</strong>
+                <small>Portfolio helper &middot; Instant answers</small>
+            </div>
+            <button type="button" class="assistant-close" id="assistantClose" aria-label="Close assistant">&times;</button>
+        </div>
+        <div class="assistant-messages" id="assistantMessages">
+            <div class="msg msg-bot">Hi! Ask me about Edd Gabriel's skills, projects, availability, or how to get in touch.</div>
+        </div>
+        <div class="assistant-chips">
+            <button type="button" class="chip" data-q="What are your skills?">Skills</button>
+            <button type="button" class="chip" data-q="Show me your projects">Projects</button>
+            <button type="button" class="chip" data-q="Are you available?">Availability</button>
+            <button type="button" class="chip" data-q="How can I contact you?">Contact</button>
+        </div>
+        <form class="assistant-form" id="assistantForm">
+            <input type="text" id="assistantInput" placeholder="Ask a question..." autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-sm">Send</button>
+        </form>
+    </aside>
+
     <footer class="site-footer">
         <div class="container footer-inner">
             <p>&copy; <span id="currentYear"></span> Edd Gabriel E. Badilla</p>
             <div class="footer-links">
-                <a href="mailto:eddgabriel.badilla@cvsu.edu.ph">Email</a>
+                <a href="mailto:eddgabrielebadilla@gmail.com">Email</a>
                 <a href="https://github.com/riellllllll" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="cv.jpg" download>CV</a>
             </div>
