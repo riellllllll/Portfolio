@@ -261,8 +261,8 @@
     // shortcut: local rule-based replies for static GitHub Pages; swap with fetch() to an API proxy when ready.
     function getAssistantReply(text) {
         const q = text.toLowerCase();
-        if (/skill|stack|tech|tool|html|css|js|javascript|php|python|java/.test(q)) {
-            return 'Edd Gabriel works primarily with HTML5, CSS3, and JavaScript for front-end development, plus PHP, MySQL, Python, Java, C++, Git/GitHub, Canva, Photoshop, and Linux.';
+        if (/skill|stack|tech|tool|html|css|js|javascript|php|python|java|ai|antigravity|codex/.test(q)) {
+            return 'Edd Gabriel is an AI-assisted front-end developer using Antigravity and Codex alongside HTML5, CSS3, and JavaScript, plus PHP, MySQL, Python, Java, C++, Git/GitHub, Canva, Photoshop, and Linux.';
         }
         if (/project|work|demo|portfolio|slice|calculator/.test(q)) {
             return 'Check out The Perfect Slice (responsive menu site) and Scientific Calculator (interactive web app) in the Projects section—click Quick View or Live Demo on either card.';
@@ -322,25 +322,14 @@
                 return;
             }
 
-            // shortcut: no backend endpoint configured yet; paste a Formspree/Web3Forms URL into data-endpoint to send inline.
-            const endpoint = contactForm.dataset.endpoint;
-            if (!endpoint) {
-                const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-                const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-                window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-                formStatus.className = 'form-status ok';
-                formStatus.textContent = 'Opening your email app with this message prefilled.';
-                return;
-            }
-
             formSubmitBtn.disabled = true;
             formStatus.className = 'form-status';
             formStatus.textContent = 'Sending...';
             try {
-                const res = await fetch(endpoint, {
+                const res = await fetch('/', {
                     method: 'POST',
-                    body: data,
-                    headers: { Accept: 'application/json' }
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams(data).toString()
                 });
                 if (!res.ok) throw new Error('Request failed');
                 contactForm.reset();
