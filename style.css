@@ -682,10 +682,27 @@ button {
 }
 
 .contact-card h3 {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 600;
     margin-bottom: 6px;
     word-break: break-word;
+}
+
+.contact-heading {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-heading svg {
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.footer-icon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .contact-card p {

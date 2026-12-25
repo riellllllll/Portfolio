@@ -180,6 +180,7 @@
         { label: 'Open The Perfect Slice', hint: 'Live Demo', run: () => window.open('https://riellllllll.github.io/Piee/', '_blank', 'noopener') },
         { label: 'Open Scientific Calculator', hint: 'Live Demo', run: () => window.open('https://riellllllll.github.io/Calculator/', '_blank', 'noopener') },
         { label: 'Copy Email Address', hint: EMAIL, run: () => copyEmail(copyEmailBtn) },
+        { label: 'Open LinkedIn Profile', hint: 'gabriel-badilla', run: () => window.open('https://www.linkedin.com/in/gabriel-badilla', '_blank', 'noopener') },
         { label: 'Download CV', hint: 'cv.jpg', run: () => { const a = document.createElement('a'); a.href = 'cv.jpg'; a.download = ''; a.click(); } },
         { label: 'Open Ask Gabriel Assistant', hint: 'Helper', run: () => setAssistantOpen(true) }
     ];
