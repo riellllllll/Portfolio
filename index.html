@@ -3,15 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edd Gabriel E. Badilla — Shopify &amp; WordPress Developer</title>
-    <meta name="description" content="Portfolio of Edd Gabriel E. Badilla, a Shopify &amp; WordPress freelance developer available on OnlineJobs.ph.">
+    <title>Edd Gabriel E. Badilla — WordPress &amp; Shopify Developer</title>
+    <meta name="description" content="Portfolio of Edd Gabriel E. Badilla — WordPress, Shopify, and landing page front-end developer.">
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+        <div class="loader-bar"></div>
+    </div>
+
     <header class="site-header" id="siteHeader">
         <div class="container nav-inner">
             <a href="#top" class="brand">Edd Gabriel Badilla</a>
@@ -20,8 +24,7 @@
                 <a href="#services">Services</a>
                 <a href="#projects">Projects</a>
                 <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-                <a href="https://www.onlinejobs.ph/jobseekers/info/5415338" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Hire on OnlineJobs.ph</a>
+                <a href="#contact" class="btn btn-primary btn-sm magnetic">Get in Touch</a>
             </nav>
 
             <button
@@ -32,12 +35,12 @@
                 aria-expanded="false"
                 aria-controls="mobileMenu"
             >
-                <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                 </svg>
-                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
@@ -50,31 +53,50 @@
                 <a href="#projects" class="mobile-link">Projects</a>
                 <a href="#about" class="mobile-link">About</a>
                 <a href="#contact" class="mobile-link">Contact</a>
-                <a href="https://www.onlinejobs.ph/jobseekers/info/5415338" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Hire on OnlineJobs.ph</a>
+                <a href="#contact" class="btn btn-primary">Get in Touch</a>
             </div>
         </nav>
     </header>
 
     <main id="top">
-        <!-- Hero -->
+        <!-- Editorial Bento Hero -->
         <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-copy">
+            <div class="container hero-bento">
+                <div class="bento-tile hero-main spotlight-card">
                     <span class="status-pill">
                         <span class="status-dot" aria-hidden="true"></span>
-                        Available for Freelance Work &middot; OnlineJobs.ph
+                        Available for WordPress &amp; Shopify Projects
                     </span>
-                    <h1>Shopify &amp; WordPress Developer</h1>
+                    <h1 class="display-title">
+                        Shopify &amp; WordPress <em>developer</em> crafting clean, fast pages.
+                    </h1>
                     <p class="hero-lead">
-                        Hi, I'm Edd Gabriel E. Badilla. I build clean, mobile-responsive Shopify storefronts, WordPress sites, and fast landing pages for growing businesses.
+                        Hi, I'm Edd Gabriel E. Badilla. I design and build responsive storefronts, WordPress sites, and conversion-focused landing pages for modern brands.
                     </p>
                     <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary">View Projects</a>
-                        <a href="https://www.onlinejobs.ph/jobseekers/info/5415338" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">OnlineJobs.ph Profile</a>
+                        <a href="#projects" class="btn btn-primary magnetic">View Projects</a>
+                        <a href="#contact" class="btn btn-secondary magnetic">Contact Me</a>
                     </div>
                 </div>
-                <div class="hero-media">
+
+                <div class="bento-tile hero-photo-tile spotlight-card">
                     <img src="me.jpg" alt="Portrait of Edd Gabriel E. Badilla" class="profile-photo">
+                </div>
+
+                <div class="bento-tile hero-meta-tile spotlight-card">
+                    <span class="tile-label">Local Time &middot; Philippines</span>
+                    <div class="clock-display" id="phtClock">--:--:--</div>
+                    <span class="tile-sub">PHT (UTC+8) &middot; Open for remote work</span>
+                </div>
+
+                <div class="bento-tile hero-focus-tile spotlight-card">
+                    <span class="tile-label">Core Focus</span>
+                    <div class="focus-list">
+                        <span class="tag tag-accent">Shopify</span>
+                        <span class="tag tag-accent">WordPress</span>
+                        <span class="tag">Landing Pages</span>
+                        <span class="tag">Front-End</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -83,21 +105,24 @@
         <section id="services" class="section">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">Services</span>
-                    <h2>What I can help you build</h2>
+                    <span class="eyebrow">01 &middot; Services</span>
+                    <h2 class="section-title">What I can help you build</h2>
                 </div>
-                <div class="grid-3">
-                    <article class="card service-card">
-                        <h3>Shopify Store Setup</h3>
-                        <p>Theme customization, clean product pages, navigation, collections, and mobile-first storefront layouts built to convert.</p>
+                <div class="services-bento">
+                    <article class="bento-tile service-card spotlight-card">
+                        <span class="service-num">01</span>
+                        <h3>Shopify Store &amp; PDP Setup</h3>
+                        <p>Theme customization, clean product pages, navigation, collections, and mobile-first storefront layouts built to convert ad traffic.</p>
                     </article>
-                    <article class="card service-card">
+                    <article class="bento-tile service-card spotlight-card">
+                        <span class="service-num">02</span>
                         <h3>WordPress Websites</h3>
-                        <p>Business sites, landing pages, Elementor/Gutenberg edits, plugin setup, and ongoing content or layout updates.</p>
+                        <p>Business sites, landing pages, Elementor/Gutenberg edits, plugin setup, and reliable ongoing content or layout updates.</p>
                     </article>
-                    <article class="card service-card">
+                    <article class="bento-tile service-card spotlight-card">
+                        <span class="service-num">03</span>
                         <h3>Front-End &amp; Maintenance</h3>
-                        <p>Responsive HTML, CSS, and JavaScript fixes, speed cleanup, cross-device QA, and reliable day-to-day site support.</p>
+                        <p>Responsive HTML, CSS, and JavaScript fixes, layout polish, cross-device QA, and fast turnaround support.</p>
                     </article>
                 </div>
             </div>
@@ -107,26 +132,26 @@
         <section id="projects" class="section section-alt">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">Projects</span>
-                    <h2>Selected work &amp; upcoming demo stores</h2>
-                    <p class="section-desc">Live web builds and clean placeholders for new Shopify and WordPress demo stores.</p>
+                    <span class="eyebrow">02 &middot; Selected Work</span>
+                    <h2 class="section-title">Projects &amp; demo store slots</h2>
+                    <p class="section-desc">Live front-end builds plus clean placeholders for upcoming Shopify and WordPress landing pages.</p>
                 </div>
 
                 <div class="projects-grid">
                     <!-- Placeholder: Shopify Demo Store -->
-                    <article class="project-card project-placeholder">
+                    <article class="project-card project-placeholder spotlight-card">
                         <div class="project-thumb placeholder-thumb" aria-hidden="true">
-                            <span>Shopify Demo Store</span>
-                            <small>Coming soon</small>
+                            <span>Shopify Storefront</span>
+                            <small>Demo slot &middot; Coming soon</small>
                         </div>
                         <div class="project-body">
                             <div class="project-tags">
                                 <span class="tag tag-accent">Shopify</span>
-                                <span class="tag">E-commerce</span>
+                                <span class="tag">Landing Page</span>
                                 <span class="tag">In Progress</span>
                             </div>
                             <h3>Shopify Storefront Concept</h3>
-                            <p>Custom demo storefront featuring homepage hierarchy, product cards, cart flow, and mobile-optimized layout.</p>
+                            <p>Custom demo storefront featuring homepage hierarchy, product cards, cart flow, and mobile-optimized sections.</p>
                             <div class="project-links">
                                 <span class="link-muted">Demo link coming soon</span>
                             </div>
@@ -134,19 +159,19 @@
                     </article>
 
                     <!-- Placeholder: WordPress Demo Site -->
-                    <article class="project-card project-placeholder">
+                    <article class="project-card project-placeholder spotlight-card">
                         <div class="project-thumb placeholder-thumb" aria-hidden="true">
-                            <span>WordPress Demo Site</span>
-                            <small>Coming soon</small>
+                            <span>WordPress Site</span>
+                            <small>Demo slot &middot; Coming soon</small>
                         </div>
                         <div class="project-body">
                             <div class="project-tags">
                                 <span class="tag tag-accent">WordPress</span>
-                                <span class="tag">Landing Page</span>
+                                <span class="tag">Business Site</span>
                                 <span class="tag">In Progress</span>
                             </div>
                             <h3>WordPress Business Site</h3>
-                            <p>Clean service-business demo site built for fast loading, clear CTAs, and easy client editing.</p>
+                            <p>Clean service-business demo built for fast loading, clear CTAs, and easy client editing.</p>
                             <div class="project-links">
                                 <span class="link-muted">Demo link coming soon</span>
                             </div>
@@ -154,7 +179,13 @@
                     </article>
 
                     <!-- The Perfect Slice -->
-                    <article class="project-card">
+                    <article class="project-card spotlight-card"
+                        data-title="The Perfect Slice"
+                        data-image="perfect-slice.png"
+                        data-tags="HTML,CSS,JavaScript"
+                        data-description="A visually focused menu website showcasing pie flavors and product options in a clean, appetizing layout."
+                        data-live="https://riellllllll.github.io/Piee/"
+                        data-repo="https://github.com/riellllllll/Piee.git">
                         <div class="project-thumb">
                             <img src="perfect-slice.png" alt="The Perfect Slice website screenshot" loading="lazy">
                         </div>
@@ -169,31 +200,19 @@
                             <div class="project-links">
                                 <a href="https://riellllllll.github.io/Piee/" target="_blank" rel="noopener noreferrer" class="text-link">Live Demo &rarr;</a>
                                 <a href="https://github.com/riellllllll/Piee.git" target="_blank" rel="noopener noreferrer" class="text-link secondary">GitHub</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Library Management System -->
-                    <article class="project-card">
-                        <div class="project-thumb">
-                            <img src="library.png" alt="Library Management System screenshot" loading="lazy">
-                        </div>
-                        <div class="project-body">
-                            <div class="project-tags">
-                                <span class="tag">HTML</span>
-                                <span class="tag">CSS</span>
-                            </div>
-                            <h3>Library Management System</h3>
-                            <p>A structured front-end dashboard layout for organizing books and member records.</p>
-                            <div class="project-links">
-                                <a href="https://riellllllll.github.io/librarymanagement/" target="_blank" rel="noopener noreferrer" class="text-link">Live Demo &rarr;</a>
-                                <a href="https://github.com/riellllllll/librarymanagement.git" target="_blank" rel="noopener noreferrer" class="text-link secondary">GitHub</a>
+                                <button type="button" class="text-link secondary btn-quickview">Quick View</button>
                             </div>
                         </div>
                     </article>
 
                     <!-- Scientific Calculator -->
-                    <article class="project-card">
+                    <article class="project-card spotlight-card"
+                        data-title="Scientific Calculator"
+                        data-image="calculator.png"
+                        data-tags="HTML,CSS,JavaScript"
+                        data-description="An interactive web calculator supporting trigonometry, logarithms, and exponential functions with a crisp responsive interface."
+                        data-live="https://riellllllll.github.io/Calculator/"
+                        data-repo="https://github.com/riellllllll/Calculator.git">
                         <div class="project-thumb">
                             <img src="calculator.png" alt="Scientific Calculator web app screenshot" loading="lazy">
                         </div>
@@ -208,6 +227,25 @@
                             <div class="project-links">
                                 <a href="https://riellllllll.github.io/Calculator/" target="_blank" rel="noopener noreferrer" class="text-link">Live Demo &rarr;</a>
                                 <a href="https://github.com/riellllllll/Calculator.git" target="_blank" rel="noopener noreferrer" class="text-link secondary">GitHub</a>
+                                <button type="button" class="text-link secondary btn-quickview">Quick View</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Placeholder: Upcoming Web Project -->
+                    <article class="project-card project-placeholder spotlight-card">
+                        <div class="project-thumb placeholder-thumb" aria-hidden="true">
+                            <span>New Project Slot</span>
+                            <small>Coming soon</small>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-tags">
+                                <span class="tag">Coming Soon</span>
+                            </div>
+                            <h3>Upcoming Web Project</h3>
+                            <p>Reserved for a new landing page or front-end case study. Check back soon for the live demo and details.</p>
+                            <div class="project-links">
+                                <span class="link-muted">Link coming soon</span>
                             </div>
                         </div>
                     </article>
@@ -217,27 +255,25 @@
 
         <!-- About & Skills -->
         <section id="about" class="section">
-            <div class="container about-grid">
-                <div>
-                    <div class="section-head">
-                        <span class="eyebrow">About</span>
-                        <h2>Detail-oriented &amp; reliable</h2>
-                    </div>
+            <div class="container about-bento">
+                <div class="bento-tile about-card spotlight-card">
+                    <span class="eyebrow">03 &middot; About</span>
+                    <h2 class="section-title">Detail-oriented &amp; reliable</h2>
                     <p class="about-text">
-                        I'm Edd Gabriel E. Badilla, a 2nd-year Information Technology student at Cavite State University &ndash; Imus Campus. I'm focused on building clean, responsive websites and helping online businesses maintain fast, easy-to-use Shopify and WordPress stores.
+                        I'm Edd Gabriel E. Badilla, a 2nd-year Information Technology student at Cavite State University &ndash; Imus Campus. I'm focused on crafting crisp, responsive websites and helping businesses maintain fast, easy-to-edit Shopify and WordPress stores.
                     </p>
                     <div class="about-actions">
-                        <a href="cv.jpg" download class="btn btn-secondary">Download CV</a>
+                        <a href="cv.jpg" download class="btn btn-secondary magnetic">Download CV</a>
                     </div>
                 </div>
 
-                <div class="skills-panel card">
+                <div class="bento-tile skills-panel spotlight-card">
                     <h3>Tools &amp; Skills</h3>
                     <div class="skill-group">
-                        <span class="skill-label">Platforms &amp; Web</span>
+                        <span class="skill-label">Platforms &amp; Front-End</span>
                         <div class="tag-row">
-                            <span class="tag">Shopify</span>
-                            <span class="tag">WordPress</span>
+                            <span class="tag tag-accent">Shopify</span>
+                            <span class="tag tag-accent">WordPress</span>
                             <span class="tag">HTML5</span>
                             <span class="tag">CSS3</span>
                             <span class="tag">JavaScript</span>
@@ -254,7 +290,7 @@
                         </div>
                     </div>
                     <div class="skill-group">
-                        <span class="skill-label">Workflow</span>
+                        <span class="skill-label">Workflow &amp; Design</span>
                         <div class="tag-row">
                             <span class="tag">Git &amp; GitHub</span>
                             <span class="tag">VS Code</span>
@@ -271,43 +307,68 @@
         <section id="contact" class="section section-alt">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">Contact</span>
-                    <h2>Let's work together</h2>
-                    <p class="section-desc">Available for part-time, full-time, or project-based Shopify and WordPress work.</p>
+                    <span class="eyebrow">04 &middot; Contact</span>
+                    <h2 class="section-title">Let's build something sharp</h2>
+                    <p class="section-desc">Available for part-time, full-time, or project-based WordPress and Shopify work.</p>
                 </div>
 
-                <div class="grid-3 contact-grid">
-                    <a href="https://www.onlinejobs.ph/jobseekers/info/5415338" target="_blank" rel="noopener noreferrer" class="card contact-card">
-                        <span class="contact-label">Preferred</span>
-                        <h3>OnlineJobs.ph</h3>
-                        <p>View profile &amp; message me &rarr;</p>
-                    </a>
-                    <a href="mailto:eddgabriel.badilla@cvsu.edu.ph" class="card contact-card">
+                <div class="contact-bento">
+                    <div class="bento-tile contact-card spotlight-card">
                         <span class="contact-label">Email</span>
                         <h3>eddgabriel.badilla@cvsu.edu.ph</h3>
-                        <p>Send a project inquiry &rarr;</p>
-                    </a>
-                    <a href="https://github.com/riellllllll" target="_blank" rel="noopener noreferrer" class="card contact-card">
+                        <p>Send a project inquiry or quick hello.</p>
+                        <div class="contact-actions">
+                            <a href="mailto:eddgabriel.badilla@cvsu.edu.ph" class="btn btn-primary btn-sm magnetic">Send Email</a>
+                            <button type="button" class="btn btn-secondary btn-sm" id="copyEmailBtn" data-email="eddgabriel.badilla@cvsu.edu.ph">Copy Email</button>
+                        </div>
+                    </div>
+
+                    <a href="https://github.com/riellllllll" target="_blank" rel="noopener noreferrer" class="bento-tile contact-card contact-link-card spotlight-card">
                         <span class="contact-label">Code</span>
                         <h3>github.com/riellllllll</h3>
-                        <p>Browse repositories &rarr;</p>
+                        <p>Browse live demos and repositories &rarr;</p>
                     </a>
                 </div>
             </div>
         </section>
     </main>
 
+    <!-- Project Quick-View Modal -->
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-panel">
+            <button type="button" class="modal-close" id="modalClose" aria-label="Close preview">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-thumb">
+                <img id="modalImage" src="" alt="">
+            </div>
+            <div class="modal-body">
+                <div class="project-tags" id="modalTags"></div>
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc"></p>
+                <div class="hero-actions">
+                    <a id="modalLive" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Live Demo &rarr;</a>
+                    <a id="modalRepo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View GitHub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="site-footer">
         <div class="container footer-inner">
             <p>&copy; <span id="currentYear"></span> Edd Gabriel E. Badilla</p>
             <div class="footer-links">
-                <a href="https://www.onlinejobs.ph/jobseekers/info/5415338" target="_blank" rel="noopener noreferrer">OnlineJobs.ph</a>
+                <a href="mailto:eddgabriel.badilla@cvsu.edu.ph">Email</a>
                 <a href="https://github.com/riellllllll" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="cv.jpg" download>CV</a>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
