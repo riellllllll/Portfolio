@@ -327,18 +327,31 @@
             formStatus.className = 'form-status';
             formStatus.textContent = 'Sending...';
             try {
-                const res = await fetch('/', {
+                const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams(data).toString()
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: `Portfolio inquiry from ${name}`
+                    })
                 });
-                if (!res.ok) throw new Error('Request failed');
+                const result = await res.json().catch(() => ({}));
+                if (!res.ok || result.success === 'false') {
+                    throw new Error(result.message || 'Request failed');
+                }
                 contactForm.reset();
                 formStatus.className = 'form-status ok';
                 formStatus.textContent = 'Message sent! Thanks for reaching out.';
-            } catch {
+            } catch (err) {
                 formStatus.className = 'form-status err';
-                formStatus.textContent = `Could not send. Email ${EMAIL} directly.`;
+                formStatus.textContent = err && err.message && err.message !== 'Request failed'
+                    ? err.message
+                    : `Could not send. Email ${EMAIL} directly.`;
             } finally {
                 formSubmitBtn.disabled = false;
             }

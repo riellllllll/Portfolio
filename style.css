@@ -677,21 +677,27 @@ button {
 /* ========== CONTACT BENTO ========== */
 .contact-bento {
     display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     gap: 16px;
+}
+
+.contact-stack,
+.contact-card {
+    min-width: 0;
 }
 
 .contact-card h3 {
     font-size: 1.05rem;
     font-weight: 600;
     margin-bottom: 6px;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 .contact-heading {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
 }
 
 .contact-heading svg {
